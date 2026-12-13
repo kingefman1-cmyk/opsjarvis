@@ -858,7 +858,7 @@ export default function Dashboard() {
             <div className="text-slate-400">
               Built by{" "}
               <a href={FIVERR_URL} target="_blank" rel="noopener noreferrer" className="text-slate-200 underline-offset-2 hover:underline">
-                Caelara Labs — AI Automation
+                Kineto Studio — AI Automation
               </a>{" "}
               | Custom AI Assistants &amp; Live Dashboards ·{" "}
               <a href={TG_DEMO_URL} target="_blank" rel="noopener noreferrer" className="text-slate-200 underline-offset-2 hover:underline">

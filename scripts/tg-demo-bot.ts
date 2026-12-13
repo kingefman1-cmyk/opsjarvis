@@ -42,10 +42,10 @@ const dot: Record<Triage["priority"], string> = { urgent: "🔴", normal: "🔵"
 
 function welcome() {
   return (
-    `<b>OpsJarvis by Caelara Labs</b>\n\n` +
+    `<b>OpsJarvis by Kineto Studio</b>\n\n` +
     `An AI-powered operations desk for small teams. It reads your inbox (email, Slack, Telegram), flags what is urgent, drafts the next step, and waits for a human to approve anything that writes to Stripe, HubSpot or a customer.\n\n` +
     `Try it: pick a scenario or paste any message your team might receive.\n\n` +
-    `Live dashboard: ${DEMO_URL}\nWork with Caelara Labs: ${HIRE_URL}`
+    `Live dashboard: ${DEMO_URL}\nWork with Kineto Studio: ${HIRE_URL}`
   );
 }
 function scenarioKeyboard() {

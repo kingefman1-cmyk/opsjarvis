@@ -1,4 +1,4 @@
-# OpsJarvis by Caelara Labs
+# OpsJarvis by Kineto Studio
 
 **Self-hosted AI Operations Desk built on Next.js 15 and Telegram, with your choice of LLM provider.**
 
@@ -24,7 +24,7 @@ OpsJarvis reads what your team receives (email, Slack, Telegram), flags what is 
 
 ## What's in this repo (open-core)
 
-This is the client-facing product that every Caelara Labs deployment is built on:
+This is the client-facing product that every Kineto Studio deployment is built on:
 
 ```
 app/                     Next.js 15 App Router
@@ -53,7 +53,7 @@ Connectors (Gmail, Slack, Stripe, HubSpot), multi-step write pipelines, 24/7 wor
 
 **5-second health checks.** The dashboard polls `/api/status` every 5 seconds: engine availability, API latency, and queue depth, so a stalled connector is visible before a customer notices.
 
-**Where your data goes.** In a self-hosted deployment, prompts go only to the LLM providers whose API keys you put in `.env.local`. Nothing is sent to Caelara Labs.
+**Where your data goes.** In a self-hosted deployment, prompts go only to the LLM providers whose API keys you put in `.env.local`. Nothing is sent to Kineto Studio.
 
 **Lead capture without a vendor.** `POST /api/leads/blueprint` validates and rate-limits, generates a tailored 3-step blueprint (with the deterministic template as a no-key fallback), emails it through Resend's REST API, and posts a hot-lead card to the owner's Telegram — all server-side, all optional via env.
 
@@ -77,7 +77,7 @@ Requires Node 20+.
 
 ## Need production integrations?
 
-Caelara Labs builds and runs OpsJarvis for teams that want it wired to their real stack. Fixed scope, fixed price, delivered from this codebase.
+Kineto Studio builds and runs OpsJarvis for teams that want it wired to their real stack. Fixed scope, fixed price, delivered from this codebase.
 
 | Tier | Price | You get | Book |
 |---|---|---|---|
@@ -96,4 +96,4 @@ Issues and PRs that improve the open-core product are welcome: dashboard UX, new
 
 ## License
 
-[MIT](./LICENSE) © 2026 Caelara Labs.
+[MIT](./LICENSE) © 2026 Kineto Studio.

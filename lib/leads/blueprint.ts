@@ -86,7 +86,7 @@ export function rateLimited(key: string, max = 5, windowMs = 60 * 60_000): boole
 }
 
 // ---------- generation ----------
-const SYSTEM = `You are the solutions architect at Caelara Labs. You design small, production-grade "operations desks" built on Next.js + Telegram with a configurable LLM provider for B2B teams: inbox/Slack triage, approval-gated actions in HubSpot/Stripe/Gmail/Slack/Calendar, and live dashboards.
+const SYSTEM = `You are the solutions architect at Kineto Studio. You design small, production-grade "operations desks" built on Next.js + Telegram with a configurable LLM provider for B2B teams: inbox/Slack triage, approval-gated actions in HubSpot/Stripe/Gmail/Slack/Calendar, and live dashboards.
 Given ONE sentence describing a manual bottleneck, return a crisp 3-step architecture blueprint as strict JSON:
 {"title":"<=8 words","steps":[{"name":"<=5 words","agent":"the AI agent/worker name","detail":"one concrete sentence: what it reads, decides or drafts","approvalGate":"what a human must approve before anything is written, or 'none (read-only)'"}],"tier":"Basic|Standard|Premium","tierPrice":"$120|$325|$950","buildTime":"2 days|4 days|7 days","whyThisTier":"one sentence tying the tier to the number of systems and write actions","estimatedHoursSavedPerWeek":"<number> hrs/wk","estimatedMonthlyApiCost":"~$<number>/mo"}
 Tier rules: Basic ($120, 2 days) = one pipeline/script, no dashboard. Standard ($325, 4 days) = dashboard + up to 3 APIs, read + draft only. Premium ($950, 7 days) = any write actions that change records or send messages, multi-step, 24/7 workers, 4+ systems.
@@ -143,7 +143,7 @@ export function blueprintHtml(lead: Pick<BlueprintLead, "bottleneck" | "blueprin
   const b = lead.blueprint;
   const steps = b.steps.map((s, i) => `<tr><td style="padding:10px 12px;border-top:1px solid #1e2532;vertical-align:top;color:#5eead4;font-weight:600">${i + 1}. ${esc(s.name)}</td><td style="padding:10px 12px;border-top:1px solid #1e2532;color:#cbd5e1"><div><b style="color:#fff">${esc(s.agent)}</b> — ${esc(s.detail)}</div><div style="margin-top:4px;font-size:12px;color:#94a3b8">Approval gate: ${esc(s.approvalGate)}</div></td></tr>`).join("");
   return `<!doctype html><body style="margin:0;background:#07090d;font-family:ui-sans-serif,system-ui,Segoe UI,Roboto,sans-serif;color:#e2e8f0"><div style="max-width:640px;margin:0 auto;padding:28px 20px">
-<div style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#5eead4">OpsJarvis by Caelara Labs</div>
+<div style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#5eead4">OpsJarvis by Kineto Studio</div>
 <h1 style="font-size:22px;margin:8px 0 4px;color:#fff">Your AI architecture blueprint</h1>
 <p style="margin:0 0 18px;color:#94a3b8">For: <i>${esc(lead.bottleneck)}</i></p>
 <div style="border:1px solid #1e2532;border-radius:12px;overflow:hidden;background:#0b0e14"><div style="padding:12px 14px;font-weight:600;color:#fff">${esc(b.title)}</div><table style="width:100%;border-collapse:collapse;font-size:14px">${steps}</table></div>
@@ -152,7 +152,7 @@ export function blueprintHtml(lead: Pick<BlueprintLead, "bottleneck" | "blueprin
 <div style="color:#64748b;margin-top:8px;font-size:11px">Estimates at typical volume. API spend is billed by your own LLM provider account; no markup.</div></div>
 <p style="margin:22px 0 10px"><a href="${FIVERR_URL}" style="display:inline-block;background:#5eead4;color:#07090d;font-weight:700;padding:12px 18px;border-radius:8px;text-decoration:none">Book this build →</a></p>
 <p style="color:#94a3b8;font-size:13px;line-height:1.5">Fixed scope, fixed price, delivered from the same codebase as the live sandbox (<a href="https://opsjarvis.vercel.app" style="color:#5eead4">opsjarvis.vercel.app</a>). Your keys stay in your own .env; you own 100% of the source. Reply to this email with questions.</p>
-<p style="color:#64748b;font-size:11px">OpsJarvis · Caelara Labs · You received this because you requested a blueprint. Reply "unsubscribe" to opt out of the Friday Ops Brief.</p></div></body>`;
+<p style="color:#64748b;font-size:11px">OpsJarvis · Kineto Studio · You received this because you requested a blueprint. Reply "unsubscribe" to opt out of the Friday Ops Brief.</p></div></body>`;
 }
 
 export async function sendEmail(to: string, subject: string, html: string): Promise<{ ok: boolean; error?: string }> {
