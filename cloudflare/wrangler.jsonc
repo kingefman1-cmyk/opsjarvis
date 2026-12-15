@@ -1,0 +1,22 @@
+// opsjarvis-tg-bot: the OpsJarvis Telegram demo as a 24/7 webhook Worker.
+// Standalone on workers.dev: no routes, no custom domain, nothing on any zone.
+//   npx wrangler deploy --config cloudflare/wrangler.jsonc
+// Secrets (never in this file): TELEGRAM_BOT_TOKEN, TELEGRAM_WEBHOOK_SECRET, GROQ_API_KEY, GROQ_MODEL, TELEGRAM_CHAT_ID
+// (and DEMO_URL / HIRE_URL when they differ from the defaults in lib/tg/bot.ts), each with
+//   npx wrangler secret put <NAME> --config cloudflare/wrangler.jsonc
+// Local `wrangler dev` reads them from cloudflare/.dev.vars (git-ignored).
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "opsjarvis-tg-bot",
+  "main": "worker.ts",
+  // process.env carries the secrets (lib/llm.ts reads it), node:* imports resolve.
+  "compatibility_date": "2025-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "preview_urls": false,
+  "kv_namespaces": [
+    // Daily demo cap per Telegram user (cloudflare/worker.ts kvDemoLimiter).
+    { "binding": "DEMO_RATE", "id": "d2ff3c7574054d61a237e782f8b1f49d" }
+  ],
+  "observability": { "enabled": true }
+}

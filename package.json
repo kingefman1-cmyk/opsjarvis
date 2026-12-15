@@ -8,7 +8,10 @@
     "start": "next start",
     "lint": "next lint",
     "demo:bot": "tsx scripts/tg-demo-bot.ts",
-    "demo:bot:dry": "tsx scripts/tg-demo-bot.ts --dry-run"
+    "demo:bot:dry": "tsx scripts/tg-demo-bot.ts --dry-run",
+    "test": "tsx --test test/*.test.ts",
+    "typecheck": "tsc --noEmit",
+    "deploy:bot": "wrangler deploy --config cloudflare/wrangler.jsonc"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.8.0",
@@ -28,7 +31,8 @@
     "postcss": "^8.4.49",
     "tailwindcss": "^3.4.16",
     "tsx": "^4.23.15",
-    "typescript": "^5.7.0"
+    "typescript": "^5.7.0",
+    "wrangler": "^4.173.1"
   },
   "description": "Self-hosted AI operations desk: Next.js 15 + Telegram, with human-in-the-loop approvals.",
   "license": "MIT",

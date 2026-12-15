@@ -18,3 +18,9 @@ data/
 
 # private growth tooling (never part of the open-core tree)
 internal/
+
+# Cloudflare Worker (cloudflare/): local secrets and wrangler state
+.dev.vars
+.dev.vars.*
+cloudflare/.dev.vars
+.wrangler/
